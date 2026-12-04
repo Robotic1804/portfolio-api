@@ -1,0 +1,17 @@
+{
+  // Node 24 ejecuta .ts quitando los tipos ("type stripping"): no hay paso de compilación.
+  // TypeScript se usa solo para revisar tipos (npm run typecheck), por eso noEmit.
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "noEmit": true,
+    "allowImportingTsExtensions": true, // los imports llevan .ts, como los lee Node
+    "erasableSyntaxOnly": true, // prohíbe enum/namespace: Node no puede "borrarlos"
+    "verbatimModuleSyntax": true, // obliga a "import type" para los tipos
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["src"]
+}
